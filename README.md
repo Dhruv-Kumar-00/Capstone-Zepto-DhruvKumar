@@ -104,3 +104,81 @@ Query: `sql/02_rank_forecast.sql`. Forecast weeks 145 to 148. Share is of the ca
 | Sweets | 1 | SKU005 | Rasgulla Tin 1kg | 1,582,579 | 27.9% |
 | Sweets | 2 | SKU004 | Motichoor Ladoo 500g | 1,273,620 | 22.5% |
 | Sweets | 3 | SKU002 | Soan Papdi 500g | 1,254,076 | 22.1% |
+
+## C1. Backtest
+
+Script: `backtest.py`. Output file: `outputs/backtest.csv`.
+
+| Origin | History ends | Weeks forecast | Rows |
+|---|---|---|---|
+| 94 | 2024-10-20 | 95 to 98 | 120 |
+| 113 | 2025-03-02 | 114 to 117 | 120 |
+| 134 | 2025-07-27 | 135 to 138 | 120 |
+
+Each row has the actual `weekly_units`, the forecast, a no-uplift forecast (baseline alone) and the APE of both.
+
+```
+C1 results
+Rows: 360
+origin
+94     120
+113    120
+134    120
+Missing actuals: 0
+```
+
+## C2. Accuracy tables
+
+Script: `backtest.py`. MAPE is the mean APE in percent; lower is better.
+
+**Overall**
+
+| Forecast | MAPE | Rows |
+|---|---|---|
+| Model | 8.8% | 360 |
+| No uplift (baseline only) | 16.2% | 360 |
+
+Overall, applying festive multipliers cuts the error from 16.2% to 8.8% compared with using the baseline alone.
+
+**Festive and non-festive weeks**
+
+| Week type | Model MAPE | No-uplift MAPE | Rows |
+|---|---|---|---|
+| Festive | 10.4% | 28.2% | 150 |
+| Non-festive | 7.7% | 7.7% | 210 |
+
+The improvement comes entirely from festive weeks, where the error falls from 28.2% to 10.4%, although festive weeks are still harder to forecast than non-festive ones.
+
+**By category**
+
+| Category | Model MAPE | No-uplift MAPE | Rows |
+|---|---|---|---|
+| Beverages | 7.9% | 11.1% | 60 |
+| Diyas & Decor | 10.1% | 20.1% | 60 |
+| Dry Fruits | 10.1% | 18.6% | 60 |
+| Snacks | 8.7% | 16.3% | 60 |
+| Staples | 8.2% | 9.2% | 60 |
+| Sweets | 7.9% | 22.1% | 60 |
+
+The model beats the no-uplift forecast in every category, with the biggest gain in Sweets (22.1% to 7.9%) and the smallest in Staples (9.2% to 8.2%).
+
+## C3. Accuracy band
+
+Script: `backtest.py`. Relative error e = (actual − forecast) ÷ forecast over 360 rows. s is the sample standard deviation.
+
+- μ = 0.0192
+- s = 0.1115
+- Band: forecast × 0.8007 to forecast × 1.2377
+
+| Measure | Result | Empirical rule |
+|---|---|---|
+| e values within μ ± 1 s | 66.9% | 68% |
+| e values within μ ± 2 s | 96.9% | 95% |
+| Backtest actuals inside the band | 96.7% | about 95% |
+
+**Verdict:** the band is a reasonable guide for ordering, since 96.7% of backtest actuals fall inside it, close to the expected 95%.
+
+Assumption: future forecast errors will behave like the backtest errors. The band was calculated and checked on the same 360 rows, so its coverage on new weeks may be lower.
+
+`lower_units` and `upper_units` were added to `outputs/forecast_next4w.csv`. No origin uses data after itself: forecasts at origins 94, 113 and 134 are unchanged when all later data is removed.
+
