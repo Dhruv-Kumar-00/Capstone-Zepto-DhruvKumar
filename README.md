@@ -79,3 +79,28 @@ The totals cover the 30 qualifying SKUs.
 | SKU031 | Dark Chocolate Gift Box | Sweets |
 | SKU032 | Sugar-Free Mithai Box | Sweets |
 | SKU033 | Eco Clay Diya Set | Diyas & Decor |
+
+## B3. Top 3 SKUs per category
+
+Query: `sql/02_rank_forecast.sql`. Forecast weeks 145 to 148. Share is of the category's total forecast value for qualifying SKUs.
+
+| Category | Rank | SKU | Name | 4-week value (INR) | Share of category |
+|---|---|---|---|---|---|
+| Beverages | 1 | SKU025 | Rose Sharbat 750ml | 1,009,205 | 30.5% |
+| Beverages | 2 | SKU024 | Coconut Water 200ml | 860,389 | 26.0% |
+| Beverages | 3 | SKU022 | Filter Coffee 250g | 760,681 | 23.0% |
+| Diyas & Decor | 1 | SKU012 | Rangoli Colour Set | 1,070,670 | 37.1% |
+| Diyas & Decor | 2 | SKU011 | Clay Diya Pack of 12 | 878,183 | 30.4% |
+| Diyas & Decor | 3 | SKU015 | Torana Door Hanging | 363,876 | 12.6% |
+| Dry Fruits | 1 | SKU006 | Almonds 500g | 1,938,768 | 24.5% |
+| Dry Fruits | 2 | SKU007 | Cashews 500g | 1,894,293 | 23.9% |
+| Dry Fruits | 3 | SKU008 | Raisins 500g | 1,609,152 | 20.3% |
+| Snacks | 1 | SKU016 | Namkeen Mix 400g | 1,119,986 | 36.6% |
+| Snacks | 2 | SKU020 | Masala Peanuts 200g | 591,581 | 19.4% |
+| Snacks | 3 | SKU018 | Chakli 250g | 475,725 | 15.6% |
+| Staples | 1 | SKU029 | Sugar 1kg | 3,449,487 | 28.4% |
+| Staples | 2 | SKU026 | Sunflower Oil 1L | 2,982,038 | 24.6% |
+| Staples | 3 | SKU030 | Ghee 500ml | 2,794,611 | 23.0% |
+| Sweets | 1 | SKU005 | Rasgulla Tin 1kg | 1,582,579 | 27.9% |
+| Sweets | 2 | SKU004 | Motichoor Ladoo 500g | 1,273,620 | 22.5% |
+| Sweets | 3 | SKU002 | Soan Papdi 500g | 1,254,076 | 22.1% |
