@@ -1,4 +1,3 @@
-%%writefile sql/01_weekly_demand.sql
 SELECT
     s.sku_id,
     c.week_no,
