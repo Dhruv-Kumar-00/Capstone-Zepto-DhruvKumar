@@ -208,7 +208,7 @@ A Task / Context / Constraints / Format prompt for the multiplier step (R2, R3, 
 
 ## D2. Audit of the draft
 
-Files: `ai/draft_audit.md`, `sql/03_draft_uplift.sql`, `sql/04_corrected_uplift.sql`, `sql/05_audit_checks.sql`.
+Files: `ai/draft_audit.md`, `sql/04_draft_uplift.sql`, `sql/05_corrected_uplift.sql`, `sql/06_audit_checks.sql`.
 
 | # | Defect in the draft | Proof |
 |---|---|---|
