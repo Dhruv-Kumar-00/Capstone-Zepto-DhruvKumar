@@ -182,3 +182,73 @@ Assumption: future forecast errors will behave like the backtest errors. The ban
 
 `lower_units` and `upper_units` were added to `outputs/forecast_next4w.csv`. No origin uses data after itself: forecasts at origins 94, 113 and 134 are unchanged when all later data is removed.
 
+## D1. Prompt
+
+File: `ai/prompt_library.md` (section D1).
+
+A Task / Context / Constraints / Format prompt for the multiplier step (R2, R3, R4). It lists column names and types and the exact rules, restricts the assistant to the listed columns, asks it to list assumptions instead of guessing, and sets the output format.
+
+## D2. Audit of the draft
+
+Files: `ai/draft_audit.md`, `sql/03_draft_uplift.sql`, `sql/04_corrected_uplift.sql`, `sql/05_audit_checks.sql`.
+
+| # | Defect in the draft | Proof |
+|---|---|---|
+| 1 | Used week 95 as Diwali week | Week 95 is "Diwali run-up"; week 96 is "Diwali" |
+| 2 | Festive weeks left in the baseline | 4 festive weeks within weeks 83 to 94 |
+| 3 | `sku_id` not cleaned | 2,149 raw rows do not match `sku_master` |
+| 4 | Duplicate rows not removed | 50 exact duplicate rows |
+| 5 | Entry errors not removed | 12 values above 1,000 overall; 1 in weeks 83 to 96 |
+| 6 | Blank days lower weekly totals | 18 blank values in weeks 84 to 96 |
+
+**Uplift for Diwali 2024**
+
+| Category | Draft uplift | Corrected uplift |
+|---|---|---|
+| Beverages | 1.12 | 1.17 |
+| Diyas & Decor | 1.49 | 3.22 |
+| Dry Fruits | 1.64 | 2.27 |
+| Snacks | 1.36 | 1.85 |
+| Staples | 1.02 | 1.27 |
+| Sweets | 1.48 | 2.46 |
+
+The corrected values differ mainly because the draft measured the Diwali run-up week instead of Diwali week and left festive weeks in its baseline. Uncleaned data also distorted its totals.
+
+## D3. Library entry
+
+File: `ai/prompt_library.md` (section D3).
+
+A reusable entry named "Festive uplift by category", with Name, Use When, Inputs, Prompt, Check Before Sending and Last Updated. The checklist has one check for each of the six defects in D2.
+
+## Repository structure
+
+```
+.
+├── README.md
+├── AI_LOG.md
+├── generate_data.py
+├── run_sql.py
+├── clean_data.py
+├── forecast.py
+├── backtest.py
+├── ai/
+│   ├── prompt_library.md
+│   └── draft_audit.md
+├── data/
+│   ├── raw_daily_sales.csv
+│   ├── sku_master.csv
+│   ├── calendar.csv
+│   ├── clean_daily_sales.csv
+│   └── weekly_demand.csv
+├── outputs/
+│   ├── forecast_next4w.csv
+│   ├── backtest.csv
+│   ├── draft_uplift.csv
+│   └── corrected_uplift.csv
+└── sql/
+    ├── 01_weekly_demand.sql
+    ├── 02_rank_forecast.sql
+    ├── 03_draft_uplift.sql
+    ├── 04_corrected_uplift.sql
+    └── 05_audit_checks.sql
+```
