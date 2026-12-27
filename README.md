@@ -220,6 +220,99 @@ File: `ai/prompt_library.md` (section D3).
 
 A reusable entry named "Festive uplift by category", with Name, Use When, Inputs, Prompt, Check Before Sending and Last Updated. The checklist has one check for each of the six defects in D2.
 
+## E1. Decision memo
+
+File: `docs/decision_memo.md` (at most 300 words, to the category lead).
+
+- **Forecast (30 SKUs, 6 October to 2 November 2025):** 87,707 units, worth INR 34,970,763.
+- **Peak:** Diwali week, starting 20 October, with 29,852 units.
+- **Top five SKUs by value:** Sugar 1kg, Sunflower Oil 1L, Ghee 500ml, Almonds 500g and Cashews 500g.
+- **Cold-start SKUs:** INR 4,043,766, shown separately.
+- **Recommendation:** by 8 October 2025, the supply planner orders the top five to the upper band for the weeks of 13 and 20 October and to the forecast for 27 October. The other 25 SKUs are ordered to the forecast and reviewed weekly.
+
+## E2. Model card
+
+### What is forecast
+Weekly units and INR value per SKU for 30 qualifying SKUs, weeks 145 to 148 (6 October to 2 November 2025).
+
+### Data
+Synthetic daily sales for 33 SKUs, 2 January 2023 to 5 October 2025 (144 weeks).
+
+### Method
+1. Clean the daily data.
+2. Weekly units = 7 × average of recorded days.
+3. Baseline = mean of non-festive weeks in the previous 12 (at least 4).
+4. Multiplier = mean festive ratio by category and festival.
+5. Forecast = baseline for week 145 × multiplier (1 if no festival).
+
+### Accuracy
+From 360 backtest rows:
+- MAPE: 8.8% (no-uplift forecast: 16.2%).
+- Festive weeks: 10.4%. Non-festive weeks: 7.7%.
+- Relative error: μ = 0.0192, s = 0.1115.
+- Band: forecast × 0.8007 to forecast × 1.2377, containing 96.7% of backtest actuals.
+
+### Drift risks
+Check weekly using the latest 4 weeks of actuals. Re-fit if a threshold is crossed. Thresholds are assumptions.
+
+| Risk | Metric to watch | Re-fit threshold |
+|---|---|---|
+| Demand patterns change | Average APE | Above 13.2% (1.5 × 8.8%) |
+| Forecast starts leaning low or high | Average relative error e | Above +0.10 or below −0.10 |
+| Errors become more spread out | Share of actuals inside the band | Below 90% |
+
+### Limitations
+1. The data is synthetic, so accuracy on real sales is unknown.
+2. Each festival has only two or three past occurrences.
+3. One baseline is used for all four weeks, so growth within them is ignored.
+
+The 3 cold-start SKUs are not covered by this method or its accuracy figures.
+
+## E3. Cold-start extension
+
+Files: `sql/03_cold_start.sql`, `cold_start.py`, `outputs/forecast_cold_start.csv`.
+
+**(a) SKUs with fewer than 4 non-festive weeks in weeks 133 to 144**
+
+| SKU | Name | Non-festive weeks |
+|---|---|---|
+| SKU031 | Dark Chocolate Gift Box | 2 |
+| SKU032 | Sugar-Free Mithai Box | 2 |
+| SKU033 | Eco Clay Diya Set | 2 |
+
+**(b) Forecast units, weeks 145 to 148**
+
+| SKU | 145 | 146 | 147 | 148 | 4-week value (INR) |
+|---|---|---|---|---|---|
+| SKU031 | 613 | 1,002 | 1,499 | 435 | 2,218,611 |
+| SKU032 | 506 | 827 | 1,236 | 359 | 1,405,087 |
+| SKU033 | 305 | 721 | 1,020 | 225 | 420,069 |
+
+Total: 8,748 units, INR 4,043,766.
+
+**(c) Navratri reality check**
+
+| SKU | Week | Predicted | Actual | APE |
+|---|---|---|---|---|
+| SKU031 | 143 | 765 | 886 | 13.7% |
+| SKU031 | 144 | 765 | 718 | 6.5% |
+| SKU032 | 143 | 631 | 804 | 21.6% |
+| SKU032 | 144 | 631 | 791 | 20.3% |
+| SKU033 | 143 | 337 | 409 | 17.5% |
+| SKU033 | 144 | 337 | 370 | 8.8% |
+
+Mean APE is 14.7%, higher than the 10.4% for festive weeks in the backtest, and 5 of 6 weeks were under-predicted. The check is not fully independent, because the multipliers already include weeks 143 and 144 for the 30 main SKUs.
+
+**(d) Intervals for the weekly baseline (units)**
+
+| SKU | n | Baseline | Sample SD | Lower | Upper |
+|---|---|---|---|---|---|
+| SKU031 | 2 | 613.0 | 59.40 | 530.7 | 695.3 |
+| SKU032 | 2 | 505.5 | 84.15 | 388.9 | 622.1 |
+| SKU033 | 2 | 304.5 | 43.13 | 244.7 | 364.3 |
+
+**How far to trust them:** Trust these three forecasts much less than those for the 30 main SKUs. Each baseline uses only n = 2 non-festive weeks. In the Navratri check, average APE was 14.7% and five of six weeks were under-predicted, although the multipliers already used those weeks' main-SKU sales. With n = 2, a t-multiplier (12.71, not 1.96) would make each interval about 6.5 times wider, so these intervals are optimistic. Order cautiously and review weekly.
+
 ## Repository structure
 
 ```
