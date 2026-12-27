@@ -1,4 +1,3 @@
-%%writefile sql/03_cold_start.sql
 -- E3(a): SKUs with fewer than 4 non-festive weeks in weeks 133 to 144
 SELECT s.sku_id, s.sku_name,
        COUNT(w.week_no) AS n_non_festive_weeks
