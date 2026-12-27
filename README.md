@@ -1,5 +1,23 @@
 # Capstone-Zepto-DhruvKumar
 
+## Run order
+
+Needs Python 3 with pandas and NumPy. Run from the repository root.
+
+```
+python generate_data.py
+python clean_data.py
+python run_sql.py sql/01_weekly_demand.sql data/weekly_demand.csv
+python forecast.py
+python run_sql.py sql/02_rank_forecast.sql
+python backtest.py
+python run_sql.py sql/03_cold_start.sql
+python cold_start.py
+python run_sql.py sql/04_draft_uplift.sql outputs/draft_uplift.csv
+python run_sql.py sql/05_corrected_uplift.sql outputs/corrected_uplift.csv
+python run_sql.py sql/06_audit_checks.sql
+```
+
 ## A1. Clean
 
 Script: `clean_data.py`. Output file: `data/clean_daily_sales.csv`.
