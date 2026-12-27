@@ -86,7 +86,7 @@ Script: `forecast.py` (origin = week 144). Output file: `outputs/forecast_next4w
 | 146 | 2025-10-13 | Diwali run-up | 23,751 | INR 9,592,995 |
 | 147 | 2025-10-20 | Diwali | 29,852 | INR 12,222,899 |
 | 148 | 2025-10-27 | Post-Diwali | 16,501 | INR 6,245,979 |
-| **Total** | | | **87,708** | **INR 34,970,764** |
+| **Total** | | | **87,707** | **INR 34,970,763** |
 
 The totals cover the 30 qualifying SKUs.
 
@@ -342,24 +342,29 @@ Mean APE is 14.7%, higher than the 10.4% for festive weeks in the backtest, and 
 ├── clean_data.py
 ├── forecast.py
 ├── backtest.py
+├── cold_start.py
 ├── ai/
-│   ├── prompt_library.md
-│   └── draft_audit.md
+│   ├── draft_audit.md
+│   └── prompt_library.md
 ├── data/
-│   ├── raw_daily_sales.csv
-│   ├── sku_master.csv
 │   ├── calendar.csv
 │   ├── clean_daily_sales.csv
+│   ├── raw_daily_sales.csv
+│   ├── sku_master.csv
 │   └── weekly_demand.csv
+├── docs/
+│   └── decision_memo.md
 ├── outputs/
-│   ├── forecast_next4w.csv
 │   ├── backtest.csv
+│   ├── corrected_uplift.csv
 │   ├── draft_uplift.csv
-│   └── corrected_uplift.csv
+│   ├── forecast_cold_start.csv
+│   └── forecast_next4w.csv
 └── sql/
     ├── 01_weekly_demand.sql
     ├── 02_rank_forecast.sql
-    ├── 03_draft_uplift.sql
-    ├── 04_corrected_uplift.sql
-    └── 05_audit_checks.sql
+    ├── 03_cold_start.sql
+    ├── 04_draft_uplift.sql
+    ├── 05_corrected_uplift.sql
+    └── 06_audit_checks.sql
 ```
